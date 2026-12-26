@@ -1,0 +1,13 @@
+# Your own data and keys: never publish these
+config.json
+settings.json
+settings.tmp
+android/key/
+*.p12
+# Generated
+target/
+android/out/
+tapwing.apk
+dist/
+descargas/
+*.log

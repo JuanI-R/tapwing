@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapwing</title>
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/app.css">
+<script src="/web/app.js" defer></script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="amb" width="32" height="20"></canvas><div id="hero"></div>
+  <section id="game" aria-label="Game">
+    <img id="logo" alt=""><div id="logotxt"></div>
+    <button id="play"><svg class="ic"><use href="/web/icons.svg#play"/></svg><span></span></button>
+  </section>
+  <nav id="games" aria-label="Choose game"></nav>
+
+  <section id="dc" class="pan" aria-label="Discord">
+    <div class="head"><div class="srv"></div><div><h2 id="gn">Discord</h2><p id="chn"></p></div><div class="ping" hidden><svg class="ic"><use href="/web/icons.svg#cell-signal-full"/></svg><span></span></div></div>
+    <div id="room"></div>
+    <div id="one"><label for="uv"></label><input class="sl" id="uv" type="range" min="0" max="200"><output></output><button id="lm" aria-label="Mute only for me"></button></div>
+    <div class="keys">
+      <button class="key on" id="mic"><svg class="ic"><use href="/web/icons.svg#microphone"/></svg><span>Mic on</span></button>
+      <button class="key" id="deaf"><svg class="ic"><use href="/web/icons.svg#headphones"/></svg><span>Audio</span></button>
+      <button class="key" id="cam"><svg class="ic"><use href="/web/icons.svg#video-camera"/></svg><span>Camera</span></button>
+      <button class="key" id="share"><svg class="ic"><use href="/web/icons.svg#screencast"/></svg><span>Share</span></button>
+      <button class="key no" id="leave"><svg class="ic"><use href="/web/icons.svg#phone-disconnect"/></svg><span>Leave</span></button>
+    </div>
+    <div id="lobby"></div>
+    <div id="sheet" role="dialog" aria-label="Share" hidden>
+      <div class="head"><div><h2>What do you want to share?</h2><p id="shs"></p></div><button id="shx" aria-label="Close"><svg class="ic"><use href="/web/icons.svg#x-circle"/></svg></button></div>
+      <div id="wins"></div>
+      <div id="more">
+        <button id="mon1"><svg class="ic"><use href="/web/icons.svg#monitor"/></svg><span><b>First monitor</b><small>Everything on that screen</small></span></button>
+        <button id="pick"><svg class="ic"><use href="/web/icons.svg#discord-logo"/></svg><span><b>Choose in Discord</b><small>Opens the picker on the PC</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pc" class="pan" aria-label="PC stats">
+    <div class="g"><span>CPU <em style="font-style:normal" id="ct"></em></span><strong id="cv"></strong><svg id="cg" preserveAspectRatio="none" viewBox="0 0 100 50"></svg></div>
+    <div class="g"><span>GPU <em style="font-style:normal" id="gt"></em></span><strong id="gv"></strong><svg id="gg" preserveAspectRatio="none" viewBox="0 0 100 50"></svg></div>
+    <div class="mem"><time id="clk"></time><div><span id="rt"></span><div class="bar"><u id="rb"></u></div></div><div><span id="dt"></span><div class="bar"><u id="db"></u></div></div></div>
+  </section>
+
+  <section id="mx" class="pan" aria-label="Sound">
+    <div class="top"><div class="seg"></div><button id="pg" aria-label="See more programs"><svg class="ic"><use href="/web/icons.svg#caret-circle-right"/></svg></button></div>
+    <div id="fad"></div>
+  </section>
+
+  <section id="sp" class="pan" aria-label="Music">
+    <div id="cov"></div>
+    <button id="spo" aria-label="Open Spotify on the PC"><svg class="ic"><use href="/web/icons.svg#spotify-logo"/></svg><span>Open Spotify</span></button>
+    <div class="sr"><div><div class="t"></div><div class="ar"></div></div>
+      <div><input class="sl" id="seek" type="range" min="0" max="100" aria-label="Track position"><div class="tm"><span id="t0"></span><span id="t1"></span></div></div>
+      <div class="ct"><button data-d="-1" aria-label="Previous"><svg class="ic"><use href="/web/icons.svg#skip-back"/></svg></button><button class="pp" aria-label="Pause"><svg class="ic"><use href="/web/icons.svg#pause"/></svg></button><button data-d="1" aria-label="Next"><svg class="ic"><use href="/web/icons.svg#skip-forward"/></svg></button></div></div>
+  </section>
+  <button id="bat" aria-label="Battery and brightness" hidden><i><u></u></i><span></span></button>
+  <section id="mus" role="dialog" aria-label="Choose music" hidden>
+    <div class="hd"><input id="mq" type="search" placeholder="Search Spotify" aria-label="Search Spotify" maxlength="80" autocomplete="off" enterkeyhint="search"><button id="mpc" aria-label="Open Spotify on the PC"><svg class="ic"><use href="/web/icons.svg#monitor"/></svg></button><button id="mx1" aria-label="Close"><svg class="ic"><use href="/web/icons.svg#x-circle"/></svg></button></div>
+    <div id="ml"></div>
+  </section>
+  <section id="tab" role="dialog" aria-label="Tablet" hidden>
+    <div class="hd"><h2>Tablet</h2><small id="ver"></small><button id="tabx" aria-label="Close"><svg class="ic"><use href="/web/icons.svg#x-circle"/></svg></button></div>
+    <div class="now"><strong></strong><p></p></div>
+    <button id="upd" hidden></button>
+    <dl></dl>
+    <label for="br">Brightness <output></output></label><input class="sl" id="br" type="range" min="1" max="100">
+    <button id="bra">Use the tablet's brightness</button>
+    <label for="rb1">Brightness at rest <output></output></label><input class="sl" id="rb1" type="range" min="1" max="60">
+    <button id="nap">Rest now</button>
+    <p class="q">Rest when untouched for</p>
+    <div class="opt"><button data-s="30">30 s</button><button data-s="60">1 min</button><button data-s="300">5 min</button><button data-s="0">Never</button></div>
+  </section>
+  <div id="off"><div><svg class="ic"><use href="/web/icons.svg#wifi-slash"/></svg><b>Looking for the PC</b><p>It connects by itself as soon as it finds it.</p></div></div>
+  <section id="calm" aria-label="Resting" hidden>
+    <time></time><p class="day"></p>
+    <div class="sum"><div class="cv" hidden></div><div><b></b><span></span></div></div>
+    <p class="who2"></p>
+    <button id="cm" hidden><svg class="ic"><use href="/web/icons.svg#microphone"/></svg><span></span></button>
+    <p class="pct"></p>
+  </section>
+  <div id="toast" role="status"></div>
+</main>
+</body>
+</html>

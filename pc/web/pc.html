@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapwing settings</title>
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/page.css">
+<script src="/web/pc.js" defer></script>
+</head>
+<body>
+<main class="set">
+<h1>Tapwing settings</h1>
+<section><h2>Tablet</h2><p id="where"></p><p id="big" hidden></p><p id="left" hidden></p><button class="b" id="new">Get a code</button><div id="devices"></div></section>
+<section><h2>Discord</h2><p id="ds"></p>
+<div id="dn" hidden><ol><li>Go to <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">discord.com/developers/applications</a> and press <b>New Application</b>. Give it any name you like.</li><li>In <b>OAuth2</b>, under <b>Redirects</b>, add <code>http://127.0.0.1:3301</code> and save.</li><li>On the same page copy the <b>Client ID</b>, press <b>Reset Secret</b> and copy the <b>Client Secret</b>.</li><li>Paste them here and accept the window that appears in Discord.</li></ol>
+<div class="row"><input type="text" id="dc" placeholder="Client ID" aria-label="Discord Client ID" maxlength="24" autocomplete="off" spellcheck="false"><input type="password" id="dk" placeholder="Client Secret" aria-label="Discord Client Secret" maxlength="100" autocomplete="off"><button class="b" id="db">Connect Discord</button></div><p>The secret stays encrypted on this PC. Do not share it with anyone.</p></div>
+<button class="b s" id="dx" hidden>Change credentials</button><button class="b" id="auth" hidden>Authorize camera and screen</button></section>
+<section id="spotify"><h2>Spotify</h2><p id="sps"></p>
+<div id="spn"><ol><li>Go to <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">developer.spotify.com/dashboard</a> with your Premium account and press <b>Create app</b>.</li><li>Enter any name and description. In <b>Redirect URIs</b> paste <code id="spr"></code> and press <b>Add</b>.</li><li>Tick <b>Web API</b>, accept the terms and save.</li><li>Copy the <b>Client ID</b> and paste it here.</li></ol>
+<div class="row"><input type="text" id="spc" placeholder="Client ID" aria-label="Spotify Client ID" maxlength="40" autocomplete="off" spellcheck="false"><button class="b" id="spb">Connect Spotify</button></div></div>
+<button class="b s" id="spx" hidden>Disconnect Spotify</button></section>
+<section><h2>Discord servers</h2><p>While you are not in a call, the tablet shows the rooms with people in them. If nobody is around, it shows the room you choose here. Up to 8 servers.</p><div class="row"><select id="gs" aria-label="Server"><option value="">Choose a server</option></select><button class="b" id="add" disabled>Add</button></div><div id="servers"></div></section>
+<section><h2>Games</h2><p>Running games always show up, even if you do not tick them.</p><div id="games"></div></section>
+<section><h2>Sound outputs</h2><p>Tick the ones you want to see and name them as you like.</p><div id="outs"></div></section>
+<section><h2>Program</h2><p>Tapwing runs in the background, with no window. If you close it, the tablet stops responding until you open it again.</p><label class="g"><input type="checkbox" id="boot">Start with Windows</label><p></p><button class="b s" id="quit">Quit Tapwing</button></section>
+</main>
+<p id="msg" class="toast" role="status" hidden></p>
+</body>
+</html>

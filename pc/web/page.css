@@ -1,0 +1,17 @@
+body{margin:0;min-height:100vh;font:500 17px/1.45 "Red Hat Display",system-ui,sans-serif;color:#fff;background:linear-gradient(150deg,#6d78ff,#4650d8 48%,#2f2f9c) fixed}
+h1{font-size:34px;font-weight:900;line-height:1.1}h2{font-size:22px;font-weight:900}
+.b{min-height:48px;padding:0 22px;border-radius:24px;font-weight:700;background:#fff;color:#3a42bd}.b:active{transform:translateY(2px)}.b.s{background:rgba(255,255,255,.16);color:#fff}.b:disabled{opacity:.45;cursor:default}
+.pair{min-height:100vh;display:grid;place-items:center;text-align:center;padding:20px}
+#code{width:330px;max-width:100%;height:92px;margin:24px 0 10px;border:0;border-radius:26px;background:rgba(0,0,0,.28);color:#fff;font:900 52px "Red Hat Display";letter-spacing:10px;text-align:center}
+.pair #msg{min-height:26px;font-weight:700}
+.set{max-width:860px;margin:auto;padding:44px 24px 80px}section{margin-top:40px}section>p{color:#dfe2ff;margin-bottom:14px;max-width:62ch}
+section>#big{color:#fff;font-size:64px;font-weight:900;letter-spacing:8px;line-height:1.2;margin:0}
+#devices{margin-top:18px}
+.row{display:flex;align-items:center;gap:14px;min-height:64px;border-top:1px solid rgba(255,255,255,.18)}.row>:first-child{flex:1}
+#games{columns:2;column-gap:32px}label.g{display:flex;gap:12px;align-items:center;min-height:44px;break-inside:avoid}
+input[type=checkbox]{width:22px;height:22px;accent-color:#4be08a}
+input[type=text],input[type=password],select{height:46px;border:0;border-radius:14px;padding:0 14px;background:rgba(0,0,0,.28);color:#fff;font:inherit}select{flex:1}select option{color:#000}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#17171c;font-weight:700;padding:12px 22px;border-radius:22px}
+@media(max-width:640px){#games{columns:1}.row{flex-wrap:wrap;padding:8px 0}}
+.pick{display:flex;align-items:center;gap:10px;color:#dfe2ff}.pick select{width:240px;flex:none}
+ol{margin:0 0 14px;padding-left:22px;max-width:66ch}li{margin:8px 0}a{color:#fff;font-weight:700}code{padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.28);user-select:all}#spc,#dc,#dk{flex:1;min-width:0}
